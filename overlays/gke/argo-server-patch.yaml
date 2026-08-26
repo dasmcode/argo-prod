@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: argo-server
+  namespace: argo
+spec:
+  template:
+    spec:
+      nodeSelector:
+        cloud.google.com/gke-nodepool: argo-system
+      containers:
+        - name: argo-server
+          args:
+            - server
+            - --secure=false
+            - --base-href
+            - /argo/
+          readinessProbe:
+            httpGet:
+              scheme: HTTP
